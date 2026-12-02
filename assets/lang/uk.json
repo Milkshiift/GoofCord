@@ -147,7 +147,7 @@
     "screenshare-audio-excluded": "Виключені додатки",
     "screenshare-audio-included": "Включені додатки",
     "screenshare-audio-mute-desc": "Виберіть програми, для яких потрібно ВИМКНУТИ звук у потоці.",
-    "screenshare-audio-hear-desc": "Будуть ПРОСЛУХАНІ лише вибрані програми.",
+    "screenshare-audio-hear-desc": "Буде ЧУТНО лише вибрані програми.",
     "screenshare-audio-empty": "Немає активного звуку з додатку",
     "screenshare-audio-capture": "Захоплення аудіо системи",
     "screenshare-audio-capture-desc": "Діліться звуком комп'ютера поруч із екраном",
@@ -160,5 +160,7 @@
     "opt-proxyRules": "Правила проксі-сервера",
     "opt-proxyRules-desc": "Встановлює правила проксі-сервера Electron. Див. схему в <a target=\"_blank\" href=\"https://www.electronjs.org/docs/latest/api/structures/proxy-config\">документації Electron</a>.",
     "opt-proxyBypassRules": "Обход правил проксі-сервера",
-    "opt-proxyBypassRules-desc": "Встановлює правила обходу проксі-сервера Electron."
+    "opt-proxyBypassRules-desc": "Встановлює правила обходу проксі-сервера Electron.",
+    "settings-search": "Пошук",
+    "settings-search-placeholder": "Шукати налаштування..."
 }
