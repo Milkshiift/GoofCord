@@ -48,6 +48,9 @@
 		"goofbind": "github:Milkshiift/goofbind",
 		"patchcord": "github:Milkshiift/patchcord"
 	},
+	"engines": {
+		"node": ">=22.12.0"
+	},
 	"desktopName": "io.github.milkshiift.GoofCord",
 	"trustedDependencies": [
 		"electron"
