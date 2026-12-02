@@ -89,11 +89,3 @@ To explore plugins and themes, head over to the Vencord category in the Discord 
 - It's the right tool for this job. While Electron may not be the perfect choice for all applications, achieving a user experience on par with the official Discord client inherently requires embedding its web version within a browser/webview. Currently, no other frameworks come close to Electron in providing this capability and covering all of GoofCord's needs.
 
 ### Check out our [wiki](https://github.com/Milkshiift/GoofCord/wiki) if you've got questions left
-
-## Donations
-
-If you like GoofCord, you can support me with crypto:
-
-- **XMR (Monero)**: `44FyEbizgCbCaghrtCp2BGQ7WZcNRkwAMNEf9fUzgu6A3wmQq8yqrHiAMu2jT784k6NcSByJUApk8jMREMmUJQeu9g6Dxbq`
-- **USDT (Arbitrum/BEP20)**: `0xcacf4a4089c5a68657f2b39d8935a1ec01f999b8`
-- **BTC**: `3PRgLrYWzojWHur8WKKNRwpXwzG6J5Zf3K`
