@@ -1,6 +1,5 @@
 {
 	"name": "goofcord",
-	"desktopName": "io.github.milkshiift.GoofCord",
 	"version": "2.3.1",
 	"description": "Take control of your Discord experience with GoofCord – the highly configurable and privacy-minded discord client.",
 	"homepage": "https://github.com/Milkshiift/GoofCord",
@@ -49,6 +48,7 @@
 		"goofbind": "github:Milkshiift/goofbind",
 		"patchcord": "github:Milkshiift/patchcord"
 	},
+	"desktopName": "io.github.milkshiift.GoofCord",
 	"trustedDependencies": [
 		"electron"
 	]
