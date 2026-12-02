@@ -6,7 +6,7 @@ const files = ["!*", "!node_modules/**/*", "ts-out", "package.json", "LICENSE"];
 
 export const config: Configuration = {
 	artifactName: "${productName}-${version}-${os}-${arch}.${ext}",
-	updateManifest: false,
+	publish: [{ provider: "github", publishAutoUpdate: false }],
 	nsis: {
 		include: "build/installer.nsh",
 		artifactName: "${productName} Setup ${arch}.${ext}",
@@ -55,7 +55,6 @@ export const config: Configuration = {
 	},
 	win: {
 		icon: "assets/gf_icon.ico",
-		verifyUpdateCodeSignature: false,
 		target: [
 			{
 				target: "NSIS",
