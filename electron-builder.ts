@@ -6,6 +6,12 @@ const files = ["!*", "!node_modules/**/*", "ts-out", "package.json", "LICENSE"];
 
 export const config: Configuration = {
 	artifactName: "${productName}-${version}-${os}-${arch}.${ext}",
+	// v27's NSIS 3.13 bundle is run through makensis.cmd, whose argument escaping
+	// (cross-spawn doubles inner quotes) breaks -X commands. The legacy bundle
+	// invokes makensis.exe directly, avoiding cmd.exe until this is fixed upstream.
+	toolsets: {
+		nsis: "0.0.0",
+	},
 	publish: [{ provider: "github", publishAutoUpdate: false }],
 	nsis: {
 		include: "build/installer.nsh",
