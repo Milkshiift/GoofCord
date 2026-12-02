@@ -6,13 +6,33 @@ const files = ["!*", "!node_modules/**/*", "ts-out", "package.json", "LICENSE"];
 
 export const config: Configuration = {
 	artifactName: "${productName}-${version}-${os}-${arch}.${ext}",
+	updateManifest: false,
 	nsis: {
 		include: "build/installer.nsh",
 		artifactName: "${productName} Setup ${arch}.${ext}",
 	},
 	appId: "io.github.milkshiift.GoofCord",
 	productName: "GoofCord",
-	files: files,
+	fileOptions: {
+		files: files,
+		extraResources: [
+			{
+				from: "node_modules/patchcord/dist/patchcord-${os}-${arch}",
+				to: "patchcord",
+				filter: ["**/*"],
+			},
+			{
+				from: "node_modules/goofbind/dist/goofbind-${os}-${arch}",
+				to: "goofbind",
+				filter: ["**/*"],
+			},
+			{
+				from: "node_modules/goofbind/dist/goofbind-${os}-${arch}.exe",
+				to: "goofbind.exe",
+				filter: ["**/*"],
+			},
+		],
+	},
 	linux: {
 		icon: "assets/gf_icon.icns",
 		category: "Network",
@@ -44,7 +64,7 @@ export const config: Configuration = {
 	},
 	mac: {
 		sign: {
-			identity: "",
+			identity: null,
 			entitlements: "build/entitlements.mac.plist",
 			entitlementsInherit: "build/entitlements.mac.plist",
 		},
@@ -69,23 +89,6 @@ export const config: Configuration = {
 		onlyLoadAppFromAsar: true,
 	},
 	electronLanguages: ["en-US"],
-	extraResources: [
-		{
-			from: "node_modules/patchcord/dist/patchcord-${os}-${arch}",
-			to: "patchcord",
-			filter: ["**/*"],
-		},
-		{
-			from: "node_modules/goofbind/dist/goofbind-${os}-${arch}",
-			to: "goofbind",
-			filter: ["**/*"],
-		},
-		{
-			from: "node_modules/goofbind/dist/goofbind-${os}-${arch}.exe",
-			to: "goofbind.exe",
-			filter: ["**/*"],
-		},
-	],
 	beforePack: async (context) => {
 		const output = execSync(`bun run build --skipTypecheck`, {
 			encoding: "utf-8",
