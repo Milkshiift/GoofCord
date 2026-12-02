@@ -37,7 +37,7 @@
 		"@types/node": "26.6.11",
 		"@vencord/types": "1.15.19",
 		"electron": "45.6.0",
-		"electron-builder": "27.0.0-alpha.9",
+		"electron-builder": "27.0.0-alpha.15",
 		"oxfmt": "^0.81.0",
 		"oxlint": "^1.96.0",
 		"oxlint-tsgolint": "^7.0.2009",
