@@ -55,6 +55,7 @@ export const config: Configuration = {
 	},
 	win: {
 		icon: "assets/gf_icon.ico",
+		verifyUpdateCodeSignature: false,
 		target: [
 			{
 				target: "NSIS",
