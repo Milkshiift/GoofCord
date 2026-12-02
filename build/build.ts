@@ -72,7 +72,7 @@ await fs.promises.mkdir(OUT_DIR, { recursive: true });
 console.log(pc.blue("📦 Building sources..."));
 console.time("Build");
 
-const results = await Promise.all([buildMain(), ...buildRendererScripts(), ...(await buildPreloads())]);
+const results = await Promise.all([buildMain(), ...buildRendererScripts(), buildPreloads()]);
 
 console.timeEnd("Build");
 
@@ -132,7 +132,7 @@ async function buildPreloads() {
 			}),
 		);
 	}
-	return builds;
+	return (await Promise.all(builds)).every(Boolean);
 }
 
 type ExtendedBuildConfig = import("bun").BuildConfig & { label?: string };

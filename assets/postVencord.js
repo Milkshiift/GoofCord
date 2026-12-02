@@ -205,11 +205,17 @@ function handleFluxDispatch(dispatch) {
   };
   switch (dispatch.type) {
     case "MESSAGE_CREATE":
-    case "MESSAGE_UPDATE":
+    case "MESSAGE_UPDATE": {
+      if (dispatch.message?.referenced_message?.content) {
+        const refChannelId = dispatch.message.referenced_message.channel_id ?? dispatch.message.channel_id ?? dispatch.channelId;
+        dispatch.message.referenced_message.content = GoofCord.decryptMessage(dispatch.message.referenced_message.content, refChannelId);
+      }
+      const channelId = dispatch.channelId ?? dispatch.message?.channel_id;
       if (dispatch.message?.content) {
-        dispatch.message.content = GoofCord.decryptMessage(dispatch.message.content, dispatch.channelId);
+        dispatch.message.content = GoofCord.decryptMessage(dispatch.message.content, channelId);
       }
       break;
+    }
     case "MESSAGE_START_EDIT":
       if (dispatch.content && encryptionMark) {
         dispatch.content = removePrefix(dispatch.content, encryptionMark);

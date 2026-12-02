@@ -41,9 +41,13 @@ async function findFastestInstance() {
 		if (!instance.includes("https")) continue;
 		const start = performance.now();
 		try {
-			await fetchWithTimeout(instance + "/embed/5IXQ6f6eMxQ?autoplay=1&player_style=youtube&local=true", {
-				mode: "no-cors",
-			}, 5000);
+			await fetchWithTimeout(
+				instance + "/embed/5IXQ6f6eMxQ?autoplay=1&player_style=youtube&local=true",
+				{
+					mode: "no-cors",
+				},
+				5000,
+			);
 		} catch (e) {}
 		const end = performance.now();
 		const time = end - start;
