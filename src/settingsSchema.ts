@@ -321,7 +321,7 @@ export const settingsSchema = {
 		stereoAudio: setting("checkbox", {
 			name: "Stereo audio decoding",
 			defaultValue: false,
-			description: "Decodes voice audio as stereo instead of mono. Takes effect after a restart.",
+			description: "Enables stereo playback for supported streams, like screenshare and music bots. Does not affect your mic or other people's mics (which are mono)",
 		}),
 		vaapi: setting("checkbox", {
 			name: "VA-API",
