@@ -313,15 +313,15 @@ export const settingsSchema = {
 			defaultValue: false,
 			description: "Enables experimental Chromium flags to boost performance. Disable if facing issues.",
 		}),
-		hardwareAcceleration: setting("checkbox", {
-			name: "Hardware acceleration",
-			defaultValue: true,
-			description: "Uses GPU for rendering. Disable this if you experience graphical glitches.",
-		}),
 		stereoAudio: setting("checkbox", {
 			name: "Stereo audio decoding",
 			defaultValue: false,
 			description: "Enables stereo playback for supported streams, like screenshare and music bots. Does not affect your mic or other people's mics (which are mono)",
+		}),
+		hardwareAcceleration: setting("checkbox", {
+			name: "Hardware acceleration",
+			defaultValue: true,
+			description: "Uses GPU for rendering. Disable this if you experience graphical glitches.",
 		}),
 		vaapi: setting("checkbox", {
 			name: "VA-API",
