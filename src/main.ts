@@ -81,6 +81,10 @@ function setFlags() {
 		switches.set("force_high_performance_gpu", null);
 	}
 
+	if (getConfig("stereoAudio")) {
+		switches.set("force-fieldtrials", "WebRTC-Audio-OpusDecodeStereoByDefault/Enabled/");
+	}
+
 	if (disableFeatures.size > 0) {
 		app.commandLine.appendSwitch("disable-features", Array.from(disableFeatures).join(","));
 	}
